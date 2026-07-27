@@ -5,7 +5,7 @@ export default function NotFound() {
   return (
     <main className="min-h-screen flex items-center justify-center px-4">
       <div className="text-center max-w-md">
-        <p className="text-sm font-medium text-markv-light tracking-wider uppercase mb-4">
+        <p className="text-sm font-medium text-markv-primary-400 tracking-wider uppercase mb-4">
           404
         </p>
         <h1 className="text-3xl font-bold text-foreground mb-3">

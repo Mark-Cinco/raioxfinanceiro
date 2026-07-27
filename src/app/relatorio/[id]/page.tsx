@@ -5,8 +5,10 @@ import {
 } from "@/lib/supabase/queries";
 import { gerarUrlAssinada } from "@/lib/supabase/storage";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { AutoRefresh } from "@/components/relatorio/auto-refresh";
-import { SplineBackground } from "@/components/immersive/spline-background";
+import { Eyebrow } from "@/components/layout/eyebrow";
+import { Check, Download } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -34,14 +36,8 @@ export default async function RelatorioPage({ params }: PageProps) {
   if (!pagamento || pagamento.status === "pendente") {
     return (
       <main className="relative min-h-screen flex items-center justify-center px-4 py-12 bg-background overflow-hidden">
-        <SplineBackground
-          className="fixed inset-0 pointer-events-none"
-          overlayClassName="fixed inset-0 bg-black/50 z-[1] pointer-events-none"
-        />
-        <div className="relative z-10 w-full max-w-md text-center">
-          <p className="text-sm font-medium text-markv-light tracking-wider uppercase mb-2">
-            Raio-X Financeiro
-          </p>
+        <div className="w-full max-w-md text-center">
+          <Eyebrow className="mb-2" />
           <h1 className="text-2xl font-bold text-foreground mb-4">
             Pagamento pendente
           </h1>
@@ -60,24 +56,18 @@ export default async function RelatorioPage({ params }: PageProps) {
   if (diagnostico.status === "pago") {
     return (
       <main className="relative min-h-screen flex items-center justify-center px-4 py-12 bg-background overflow-hidden">
-        <SplineBackground
-          className="fixed inset-0 pointer-events-none"
-          overlayClassName="fixed inset-0 bg-black/50 z-[1] pointer-events-none"
-        />
         <AutoRefresh intervalMs={5000} />
-        <div className="relative z-10 w-full max-w-md text-center">
-          <p className="text-sm font-medium text-markv-light tracking-wider uppercase mb-2">
-            Raio-X Financeiro
-          </p>
+        <div className="w-full max-w-md text-center">
+          <Eyebrow className="mb-2" />
           <h1 className="text-2xl font-bold text-foreground mb-4">
             Pagamento confirmado
           </h1>
-          <div className="rounded-lg border border-border bg-card p-6 mb-6">
-            <div className="inline-block w-8 h-8 border-2 border-markv-light border-t-transparent rounded-full animate-spin mb-4" />
+          <Card className="p-6 mb-6">
+            <div className="inline-block w-8 h-8 border-2 border-markv-primary-400 border-t-transparent rounded-full animate-spin mb-4" />
             <p className="text-sm text-muted-foreground">
               Estamos preparando seu relatório. Isso pode levar alguns instantes.
             </p>
-          </div>
+          </Card>
           <p className="text-xs text-muted-foreground">
             Você também receberá o relatório por e-mail em{" "}
             <span className="text-foreground">{diagnostico.email}</span>
@@ -97,16 +87,10 @@ export default async function RelatorioPage({ params }: PageProps) {
 
   return (
     <main className="relative min-h-screen px-4 py-12 bg-background overflow-hidden">
-      <SplineBackground
-        className="fixed inset-0 pointer-events-none"
-        overlayClassName="fixed inset-0 bg-black/50 z-[1] pointer-events-none"
-      />
-      <div className="relative z-10 mx-auto max-w-lg">
+      <div className="mx-auto max-w-lg">
         {/* Header */}
         <div className="text-center mb-8">
-          <p className="text-sm font-medium text-markv-light tracking-wider uppercase mb-2">
-            Raio-X Financeiro
-          </p>
+          <Eyebrow className="mb-2" />
           <h1 className="text-2xl font-bold text-foreground mb-2">
             Seu relatório está pronto
           </h1>
@@ -116,13 +100,9 @@ export default async function RelatorioPage({ params }: PageProps) {
         </div>
 
         {/* PDF Download Card */}
-        <div className="rounded-lg border border-border bg-card p-6 mb-6 text-center">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-markv-dark/30 border border-markv-dark mb-4">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-markv-light">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
+        <Card className="p-6 mb-6 text-center">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-markv-primary-soft border border-markv-primary-soft-border mb-4">
+            <Download className="h-5 w-5 text-markv-primary-400" strokeWidth={1.75} />
           </div>
           <p className="text-sm text-muted-foreground mb-4">
             Relatório completo da maturidade financeira da{" "}
@@ -145,7 +125,7 @@ export default async function RelatorioPage({ params }: PageProps) {
             O relatório também foi enviado para{" "}
             <span className="text-foreground">{diagnostico.email}</span>
           </p>
-        </div>
+        </Card>
 
         {/* Divider */}
         <div className="flex items-center gap-3 my-8">
@@ -157,14 +137,14 @@ export default async function RelatorioPage({ params }: PageProps) {
         </div>
 
         {/* Upsell: Sessão Estratégica */}
-        <div className="rounded-lg border border-markv-dark bg-card p-6">
+        <Card className="border-markv-primary-soft-border p-6">
           <div className="flex items-center gap-2 mb-3">
-            <div className="w-1.5 h-1.5 rounded-full bg-markv-light" />
-            <p className="text-xs font-medium text-markv-light uppercase tracking-wider">
+            <div className="w-1.5 h-1.5 rounded-full bg-markv-primary-400" />
+            <p className="text-xs font-medium text-markv-primary-400 uppercase tracking-wider">
               Recomendado
             </p>
           </div>
-          <h3 className="text-lg font-semibold text-foreground mb-2">
+          <h3 className="text-lg font-bold text-foreground mb-2">
             Sessão Estratégica com Lucas Minucci
           </h3>
           <p className="text-sm text-muted-foreground leading-relaxed mb-4">
@@ -174,27 +154,19 @@ export default async function RelatorioPage({ params }: PageProps) {
           </p>
           <ul className="space-y-2 mb-6">
             <li className="flex items-start gap-2 text-sm text-muted-foreground">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14B866" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
+              <Check className="mt-0.5 h-4 w-4 shrink-0 text-markv-primary-400" strokeWidth={1.75} />
               Revisão detalhada do seu Raio-X com um especialista
             </li>
             <li className="flex items-start gap-2 text-sm text-muted-foreground">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14B866" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
+              <Check className="mt-0.5 h-4 w-4 shrink-0 text-markv-primary-400" strokeWidth={1.75} />
               Plano de ação priorizado para os próximos 90 dias
             </li>
             <li className="flex items-start gap-2 text-sm text-muted-foreground">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14B866" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
+              <Check className="mt-0.5 h-4 w-4 shrink-0 text-markv-primary-400" strokeWidth={1.75} />
               Indicadores financeiros que sua empresa deveria acompanhar
             </li>
             <li className="flex items-start gap-2 text-sm text-muted-foreground">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14B866" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
+              <Check className="mt-0.5 h-4 w-4 shrink-0 text-markv-primary-400" strokeWidth={1.75} />
               Gravação da sessão para consulta futura
             </li>
           </ul>
@@ -202,7 +174,7 @@ export default async function RelatorioPage({ params }: PageProps) {
             <span className="text-2xl font-bold text-foreground">R$ 497</span>
             <span className="text-sm text-muted-foreground">sessão única</span>
           </div>
-          <Button asChild size="lg" variant="outline" className="w-full cursor-pointer border-markv-dark hover:bg-markv-dark/20 hover:text-markv-light">
+          <Button asChild size="lg" variant="outline" className="w-full cursor-pointer border-markv-primary-soft-border hover:bg-markv-primary-soft hover:text-markv-primary-400">
             <a
               href="https://markv.com.br/sessao-estrategica"
               target="_blank"
@@ -211,7 +183,7 @@ export default async function RelatorioPage({ params }: PageProps) {
               Agendar sessão estratégica
             </a>
           </Button>
-        </div>
+        </Card>
 
         {/* Footer */}
         <p className="text-center text-xs text-muted-foreground mt-8">

@@ -32,23 +32,23 @@ export function RadarScoreChart({ scoresPorArea }: RadarScoreChartProps) {
           outerRadius="62%"
           margin={{ top: 28, right: 36, bottom: 28, left: 36 }}
         >
-          <PolarGrid stroke="#27272A" />
+          <PolarGrid stroke="var(--markv-chart-grid)" />
           <PolarAngleAxis
             dataKey="area"
-            tick={{ fill: "#A1A1AA", fontSize: 12, fontWeight: 700 }}
+            tick={{ fill: "var(--markv-chart-label)", fontSize: 12, fontWeight: 700 }}
           />
           <PolarRadiusAxis
             angle={90}
             domain={[0, 100]}
-            tick={{ fill: "#71717A", fontSize: 10 }}
+            tick={{ fill: "var(--markv-chart-label)", fontSize: 10 }}
             tickCount={5}
           />
           <Radar
             name="Score"
             dataKey="score"
-            stroke="#14B866"
-            fill="#0F5F3F"
-            fillOpacity={0.35}
+            stroke="var(--markv-chart-1)"
+            fill="var(--markv-chart-highlight)"
+            fillOpacity={0.25}
             strokeWidth={2}
           />
         </RadarChart>

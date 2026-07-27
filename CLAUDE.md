@@ -37,17 +37,26 @@ O MARK V é uma empresa de especialista sênior em finanças. O software precisa
 - **Geração de PDF:** HTML template + Playwright (usar `@sparticuz/chromium` para rodar no Vercel serverless)
 - **Envio de e-mail:** Resend (a definir depois, deixar abstraído)
 - **Analytics:** PostHog (a definir depois, deixar abstraído)
-- **Componentes UI:** shadcn/ui como base, customizar a identidade MARK V em cima
+- **Componentes UI:** componentes próprios em `src/components/ui/` (Radix + cva + cn, estilo shadcn mas hand-rolled), tokenizados com o Design System MARK V
 
-## Identidade visual MARK V
+## Identidade visual MARK V (Design System Compass)
 
-A MARK V tem identidade verde escura. A paleta base deve ser:
-- **Background principal:** preto ou cinza muito escuro (#0A0A0A ou similar)
-- **Cor de destaque:** verde MARK V (tom escuro, saturado mas não neon, algo como #0F5F3F ou similar, a ajustar)
-- **Texto primário:** branco (#FAFAFA)
-- **Texto secundário:** cinza claro (#A1A1AA)
-- **Bordas e divisores:** cinza muito escuro (#27272A)
-- **Tipografia:** Inter como fonte principal, pesos 400/500/600/700
+O app usa o **Design System MARK V do compass_mk2** como fonte única dos fundamentos visuais. Não reinventar cor, tipo, espaço, raio, sombra ou charts.
+
+- **Fonte única de hex (CSS):** `src/styles/tokens.css` — espelho 1:1 de `compass_mk2/src/styles/tokens.css`. Escalas `--markv-*` (primary/secondary/success/warning/danger/neutral/surface/text/dark), aliases semânticos, `--markv-gradient` (só em hero) e `--markv-deck-*` (relatórios/decks = superfície escura).
+- **Fonte única de hex (TS):** `src/lib/brand/tokens.ts` — valores RESOLVIDOS para superfícies fora do app (PDF via Playwright e e-mail). Sincronizar manualmente com tokens.css ao alterar.
+- **Faixas de score:** mapeamento canônico em `src/lib/brand/tokens.ts` (`FAIXA_HEX`) e `src/lib/brand/faixas.ts` (classes Tailwind). vermelho→danger, laranja→warning, amarelo→secondary (sand), verde→primary.
+- **Proibido hex fora dessas duas fontes.**
+- **Tema:** dark-only fixo — `data-theme="dark"` estampado estaticamente no `<html>` (layout.tsx), ativando o bloco dark de tokens.css/charts.css. Sem toggle.
+- **Tipografia:** display = **Gontserrat** (200/700/800/900), body = **Inter** (400-700), via `@font-face` locais (`src/styles/fonts.css` + `public/fonts/*.ttf`). Proibido fallback Arial ou apagar @font-face. Gontserrat NÃO tem pesos 400-600 (não usar `font-semibold` em headings). Wordmark MARK V = `.markv-wordmark`.
+- **Espaço/raio/sombra/motion:** `src/styles/spacing.css`. Raio canônico 8px (`--markv-radius`, definido em tokens.css). Sombras `shadow-markv-*`. Motion 120-280ms sem bounce.
+- **Data-viz:** `src/styles/charts.css` (`--markv-chart-*`). O radar web (recharts) consome `var(--markv-chart-*)`.
+- **Classes Tailwind `markv-*`:** geradas por `tailwind.config.ts` (carregado via `@config` no globals.css). Trios soft (`-soft`/`-soft-fg`/`-soft-border`) e `-accent` para badges/chips/status.
+- **Ícones:** Lucide (stroke ~1.75, 14-20px). Sem emoji/unicode como ícone, sem SVG inline à mão.
+- **Logos:** `public/brand/*.png` via componente `src/components/ui/markv-logo.tsx`.
+- Tocar tokens/fontes/escalas só com pedido explícito; mudança exige screenshot comparativo.
+
+Melhoria futura registrada: extrair as 12 seções da landing (`src/app/(marketing)/page.tsx`) para componentes.
 
 ## Estrutura de dados do diagnóstico
 
@@ -118,12 +127,18 @@ src/
 │   ├── questions/
 │   │   └── data.ts               # As 20 perguntas e alternativas
 │   └── utils.ts                  # Utilitários gerais (cn, formatters)
-├── types/
-│   └── index.ts                  # Tipos TypeScript do domínio
-└── templates/
-    └── relatorio/
-        └── template.tsx          # Template HTML do relatório PDF
+├── styles/                       # Design System MARK V (espelho do compass_mk2)
+│   ├── tokens.css                # FONTE ÚNICA de hex (cores, gradiente, deck)
+│   ├── fonts.css                 # @font-face Gontserrat + Inter (public/fonts)
+│   ├── typography.css            # Famílias, escala, pesos, tracking
+│   ├── spacing.css               # Espaço, raio, sombra, motion
+│   └── charts.css                # Tokens de data-viz (--markv-chart-*)
+└── types/
+    └── index.ts                  # Tipos TypeScript do domínio
 ```
+
+Nota: o template real do PDF vive em `src/app/api/pdf/template/[id]/_components/`
+(14 páginas em template strings com style inline, consumindo `src/lib/brand/tokens.ts`).
 
 ## Variáveis de ambiente necessárias
 

@@ -1,0 +1,125 @@
+/*
+ * MARK V — webfonts (licensed files served from /public/fonts).
+ *
+ * Display / primary: "Gontserrat" — geometric brand face (weights 200 / 700 /
+ *   800 / 900 + italics only; no 400-600). Wordmark MARK V usa 200; títulos 700/800.
+ * Body / UI: "Inter" (18pt) — 400 / 500 / 600 / 700 + italics.
+ *
+ * Paths são absolutos (/fonts/...): Next serve public/fonts na raiz do site.
+ */
+
+/* ---------- Gontserrat (display) ---------- */
+@font-face {
+  font-family: "Gontserrat";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/fonts/Gontserrat-ExtraLight.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Gontserrat";
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/fonts/Gontserrat-ExtraLightItalic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Gontserrat";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/Gontserrat-Bold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Gontserrat";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/Gontserrat-BoldItalic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Gontserrat";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/Gontserrat-ExtraBold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Gontserrat";
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/Gontserrat-ExtraBoldItalic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Gontserrat";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/fonts/Gontserrat-Black.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Gontserrat";
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/fonts/Gontserrat-BlackItalic.ttf") format("truetype");
+}
+
+/* ---------- Inter (body / UI) ---------- */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Inter_18pt-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Inter_18pt-Italic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/Inter_18pt-Medium.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/Inter_18pt-MediumItalic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/Inter_18pt-SemiBold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/Inter_18pt-SemiBoldItalic.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/Inter_18pt-Bold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/Inter_18pt-BoldItalic.ttf") format("truetype");
+}

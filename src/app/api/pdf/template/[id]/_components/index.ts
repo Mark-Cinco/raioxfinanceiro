@@ -2,6 +2,7 @@ import type { AreaId } from "@/content/areas";
 import { AREAS } from "@/content/areas";
 import type { Persona, Resposta } from "@/types";
 import { calcularTop3Prioridades } from "@/lib/diagnostico/top-3-prioridades";
+import { MARKV } from "@/lib/brand/tokens";
 
 import { renderCapa } from "./capa";
 import { renderCartaAbertura } from "./carta-abertura";
@@ -61,16 +62,29 @@ export function gerarHtmlCompleto(dados: DadosPdfCompleto): string {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Raio-X Financeiro — ${nomeEmpresa}</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    /* Fontes MARK V locais (public/fonts, mesma origem do app — o Playwright
+       resolve as URLs relativas antes de imprimir). */
+    @font-face { font-family: "Gontserrat"; font-style: normal; font-weight: 200; src: url("/fonts/Gontserrat-ExtraLight.ttf") format("truetype"); }
+    @font-face { font-family: "Gontserrat"; font-style: normal; font-weight: 700; src: url("/fonts/Gontserrat-Bold.ttf") format("truetype"); }
+    @font-face { font-family: "Gontserrat"; font-style: normal; font-weight: 800; src: url("/fonts/Gontserrat-ExtraBold.ttf") format("truetype"); }
+    @font-face { font-family: "Inter"; font-style: normal; font-weight: 400; src: url("/fonts/Inter_18pt-Regular.ttf") format("truetype"); }
+    @font-face { font-family: "Inter"; font-style: normal; font-weight: 500; src: url("/fonts/Inter_18pt-Medium.ttf") format("truetype"); }
+    @font-face { font-family: "Inter"; font-style: normal; font-weight: 600; src: url("/fonts/Inter_18pt-SemiBold.ttf") format("truetype"); }
+    @font-face { font-family: "Inter"; font-style: normal; font-weight: 700; src: url("/fonts/Inter_18pt-Bold.ttf") format("truetype"); }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #0A0A0A;
-      color: #FAFAFA;
+      background: ${MARKV.deckBgDeep};
+      color: ${MARKV.deckFg};
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Gontserrat', 'Inter', sans-serif;
+      line-height: 1.15;
     }
 
     .page {
@@ -81,6 +95,7 @@ export function gerarHtmlCompleto(dados: DadosPdfCompleto): string {
       position: relative;
       display: flex;
       flex-direction: column;
+      background: ${MARKV.deckBg};
     }
 
     .page:last-child {
@@ -88,7 +103,7 @@ export function gerarHtmlCompleto(dados: DadosPdfCompleto): string {
     }
 
     @media print {
-      body { background: #0A0A0A; }
+      body { background: ${MARKV.deckBgDeep}; }
       .page { page-break-after: always; }
       .page:last-child { page-break-after: auto; }
     }

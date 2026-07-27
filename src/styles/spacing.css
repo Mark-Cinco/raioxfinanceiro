@@ -1,0 +1,48 @@
+/*
+ * MARK V — espaçamento, raios, bordas, sombras, motion.
+ *
+ * SaaS financeiro denso: rampa base 4px, raio canônico 8px (0.5rem),
+ * sombras suaves de camada única, bordas hairline. Cores de sombra usam
+ * rgba (não hex literal) — a fonte de hex continua sendo tokens.css.
+ */
+
+:root {
+  /* espaçamento — rampa base 4px */
+  --markv-space-0: 0;
+  --markv-space-1: 0.25rem; /* 4 */
+  --markv-space-2: 0.5rem; /* 8 */
+  --markv-space-3: 0.75rem; /* 12 */
+  --markv-space-4: 1rem; /* 16 */
+  --markv-space-5: 1.25rem; /* 20 */
+  --markv-space-6: 1.5rem; /* 24 - gutter de página */
+  --markv-space-8: 2rem; /* 32 */
+  --markv-space-10: 2.5rem; /* 40 */
+  --markv-space-12: 3rem; /* 48 */
+  --markv-space-16: 4rem; /* 64 */
+
+  /* raios — default da marca 0.5rem (--markv-radius) */
+  --markv-radius-xs: 0.25rem; /* 4 - inputs, chips */
+  --markv-radius-sm: 0.375rem; /* 6 */
+  /* --markv-radius (8px) já declarado em tokens.css como alias semântico */
+  --markv-radius-lg: 0.75rem; /* 12 - dialogs, cards grandes */
+  --markv-radius-xl: 1rem; /* 16 */
+  --markv-radius-full: 9999px; /* pills, avatares */
+
+  /* bordas — hairline neutro */
+  --markv-border-width: 1px;
+  /* --markv-border-color: usar var(--markv-border) de tokens.css */
+
+  /* sombras — suaves, baixo espalhamento (cards flutuam sutilmente) */
+  --markv-shadow-xs: 0 1px 2px rgba(15, 23, 21, 0.06);
+  --markv-shadow-sm: 0 1px 3px rgba(15, 23, 21, 0.08), 0 1px 2px rgba(15, 23, 21, 0.04);
+  --markv-shadow-md: 0 4px 12px rgba(15, 23, 21, 0.08), 0 1px 3px rgba(15, 23, 21, 0.05);
+  --markv-shadow-lg: 0 12px 32px rgba(15, 23, 21, 0.12), 0 2px 8px rgba(15, 23, 21, 0.06);
+  --markv-shadow-focus: 0 0 0 3px rgba(67, 146, 94, 0.35); /* ring primary-500 */
+
+  /* motion — rápido, profissional, sem bounce */
+  --markv-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --markv-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --markv-duration-fast: 120ms;
+  --markv-duration: 180ms;
+  --markv-duration-slow: 280ms;
+}

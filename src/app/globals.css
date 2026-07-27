@@ -1,61 +1,121 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "../styles/fonts.css";
+@import "../styles/tokens.css";
+@import "../styles/typography.css";
+@import "../styles/spacing.css";
+@import "../styles/charts.css";
+@config "../../tailwind.config.ts";
 
+/*
+ * Dark-only: o Raio-X usa o tema escuro do brand book MARK V de forma fixa.
+ * data-theme="dark" é estampado estaticamente no <html> (src/app/layout.tsx),
+ * ativando o bloco :root[data-theme="dark"] de tokens.css/charts.css.
+ * color-scheme guia os controles nativos do navegador (scrollbar, inputs
+ * date/number, autofill) para a variante escura.
+ */
 :root {
-  --background: 0 0% 10%;
-  --foreground: 0 0% 96%;
-  --primary: 119 99% 46%;
-  --primary-foreground: 0 0% 4%;
-  --secondary: 0 0% 18%;
-  --secondary-foreground: 0 0% 96%;
-  --muted: 0 0% 16%;
-  --muted-foreground: 0 0% 60%;
-  --accent: 119 99% 46%;
-  --accent-foreground: 0 0% 4%;
-  --destructive: 0 84% 60%;
-  --border: 0 0% 20%;
-  --input: 0 0% 20%;
-  --ring: 119 99% 46%;
-  --radius: 0.5rem;
-  --nav-button: 0 0% 18%;
-  --hero-bg: 0 0% 8%;
+  color-scheme: dark;
 }
 
+/*
+ * Registro das cores semânticas como utilitários Tailwind v4.
+ *
+ * Os componentes em src/components/ui/* usam classes semânticas (bg-primary,
+ * bg-card, border-input, text-muted-foreground, …). Cada cor aponta para os
+ * aliases markv-* de tokens.css, então a fonte única de hex continua sendo
+ * tokens.css.
+ */
 @theme inline {
-  --color-background: #000000;
-  --color-foreground: #EDEDED;
-  --color-muted: #1E403E;
-  --color-muted-foreground: #EDEDED;
-  --color-border: #3D3E3F;
-  --color-input: #3D3E3F;
-  --color-ring: #43925E;
-  --color-primary: #176E54;
-  --color-primary-foreground: #EDEDED;
-  --color-secondary: #1E403E;
-  --color-secondary-foreground: #EDEDED;
-  --color-accent: #43925E;
-  --color-accent-foreground: #EDEDED;
-  --color-destructive: #EF4444;
-  --color-destructive-foreground: #EDEDED;
-  --color-card: #1E403E;
-  --color-card-foreground: #EDEDED;
-  --color-popover: #1E403E;
-  --color-popover-foreground: #EDEDED;
-  --color-markv: #176E54;
-  --color-markv-light: #43925E;
-  --font-sans: var(--font-inter);
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
+  --color-background: var(--markv-bg);
+  --color-foreground: var(--markv-fg);
+  --color-card: var(--markv-surface);
+  --color-card-foreground: var(--markv-surface-fg);
+  --color-popover: var(--markv-surface);
+  --color-popover-foreground: var(--markv-surface-fg);
+  --color-primary: var(--markv-primary);
+  --color-primary-foreground: var(--markv-primary-fg);
+  --color-secondary: var(--markv-muted);
+  --color-secondary-foreground: var(--markv-muted-fg);
+  --color-muted: var(--markv-muted);
+  --color-muted-foreground: var(--markv-muted-fg);
+  --color-accent: var(--markv-muted);
+  --color-accent-foreground: var(--markv-muted-fg);
+  --color-destructive: var(--markv-danger);
+  --color-destructive-foreground: var(--markv-danger-fg);
+  --color-border: var(--markv-border);
+  --color-input: var(--markv-border);
+  --color-ring: var(--markv-ring);
+
+  /* famílias MARK V: font-sans = Inter (default), font-display = Gontserrat */
+  --font-sans: var(--markv-font-body);
+  --font-display: var(--markv-font-display);
+  --font-mono: var(--markv-font-mono);
+
+  /* raio canônico da marca (8px) para utilitários rounded-* */
+  --radius: var(--markv-radius);
+
+  /* sombras suaves da marca → shadow-markv-* */
+  --shadow-markv-xs: var(--markv-shadow-xs);
+  --shadow-markv-sm: var(--markv-shadow-sm);
+  --shadow-markv-md: var(--markv-shadow-md);
+  --shadow-markv-lg: var(--markv-shadow-lg);
 }
 
 body {
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
-  font-family: "Sora", ui-sans-serif, system-ui, sans-serif;
+  /* fundo da PÁGINA = alias semântico --markv-bg (no dark, um degrau abaixo
+     dos cards surface-50). Valores em tokens.css. */
+  background: var(--markv-bg);
+  color: var(--markv-text-700);
+  font-family: var(--markv-font-body);
+  font-size: var(--markv-text-base);
+  line-height: var(--markv-leading-normal);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: var(--markv-font-display);
+  font-weight: var(--markv-weight-bold);
+  line-height: var(--markv-leading-tight);
+}
+
+/* wordmark da marca: MARK V (Gontserrat, caixa alta, tracking largo) */
+.markv-wordmark {
+  font-family: var(--markv-font-display);
+  font-weight: var(--markv-weight-thin);
+  letter-spacing: var(--markv-tracking-wider);
+  text-transform: uppercase;
+}
+
+/*
+ * Scrollbar da marca: trilho transparente + polegar em surface-300,
+ * realçando para surface-500 no hover. Firefox via scrollbar-color;
+ * Chromium via ::-webkit-scrollbar.
+ */
+.markv-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--markv-surface-300) transparent;
+}
+.markv-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.markv-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.markv-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--markv-surface-300);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.markv-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--markv-surface-500);
 }
 
 @keyframes fade-up {

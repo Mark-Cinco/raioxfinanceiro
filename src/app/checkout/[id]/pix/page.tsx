@@ -5,7 +5,7 @@ import {
 } from "@/lib/supabase/queries";
 import { createAsaasClient } from "@/lib/asaas/client";
 import { PixAguardando } from "@/components/checkout/pix-aguardando";
-import { SplineBackground } from "@/components/immersive/spline-background";
+import { Eyebrow } from "@/components/layout/eyebrow";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -53,11 +53,7 @@ export default async function PixPage({ params, searchParams }: PageProps) {
   } catch {
     return (
       <main className="relative min-h-screen flex items-center justify-center px-4 py-12 bg-background overflow-hidden">
-        <SplineBackground
-          className="fixed inset-0 pointer-events-none"
-          overlayClassName="fixed inset-0 bg-black/50 z-[1] pointer-events-none"
-        />
-        <div className="relative z-10 w-full max-w-md text-center">
+        <div className="w-full max-w-md text-center">
           <h1 className="text-xl font-bold text-foreground mb-4">
             Erro ao gerar QR Code
           </h1>
@@ -66,7 +62,7 @@ export default async function PixPage({ params, searchParams }: PageProps) {
           </p>
           <Link
             href={`/checkout/${id}`}
-            className="text-sm text-markv-light hover:underline"
+            className="text-sm text-markv-primary-400 hover:underline"
           >
             Voltar ao checkout
           </Link>
@@ -77,15 +73,9 @@ export default async function PixPage({ params, searchParams }: PageProps) {
 
   return (
     <main className="relative min-h-screen flex items-center justify-center px-4 py-12 bg-background overflow-hidden">
-      <SplineBackground
-        className="fixed inset-0 pointer-events-none"
-        overlayClassName="fixed inset-0 bg-black/50 z-[1] pointer-events-none"
-      />
-      <div className="relative z-10 w-full max-w-md">
+      <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <p className="text-sm font-medium text-markv-light tracking-wider uppercase mb-2">
-            Raio-X Financeiro
-          </p>
+          <Eyebrow className="mb-2" />
           <h1 className="text-2xl font-bold text-foreground mb-1">
             Pague com PIX
           </h1>

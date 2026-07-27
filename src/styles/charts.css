@@ -1,0 +1,58 @@
+/*
+ * MARK V — tokens de data-viz.
+ *
+ * Charts leem "orçado x realizado": verdes da marca carregam o significado
+ * (positivo/primary), neutros carregam comparação/baseline, danger/warning as
+ * exceções. Paleta categórica fica on-brand (família verde + um ocre + o
+ * aubergine-slate do relatório), nunca rainbow. Tudo via var() — sem hex novo
+ * (a fonte única de hex é tokens.css).
+ */
+
+:root {
+  /* categórica — multi-série / composição (donut, barras agrupadas, linhas) */
+  --markv-chart-1: var(--markv-primary-700); /* verde âncora */
+  --markv-chart-2: var(--markv-primary-400); /* sage */
+  --markv-chart-3: var(--markv-primary-900); /* verde profundo */
+  --markv-chart-4: var(--markv-warning-600); /* ocre */
+  --markv-chart-5: var(--markv-aubergine); /* aubergine slate (relatório) */
+  --markv-chart-6: var(--markv-neutral-300); /* neutro */
+
+  /* sequencial — métrica única, claro -> escuro */
+  --markv-chart-seq-1: var(--markv-primary-100);
+  --markv-chart-seq-2: var(--markv-primary-300);
+  --markv-chart-seq-3: var(--markv-primary-500);
+  --markv-chart-seq-4: var(--markv-primary-700);
+  --markv-chart-seq-5: var(--markv-primary-900);
+
+  /* tons semânticos — séries dirigidas por significado */
+  --markv-chart-positive: var(--markv-primary-600); /* ganhos, acima da meta */
+  --markv-chart-negative: var(--markv-danger-600); /* perdas, abaixo da meta */
+  --markv-chart-neutral: var(--markv-neutral-300); /* baseline / sem mudança */
+  --markv-chart-compare: var(--markv-neutral-400); /* orçado / barra de referência */
+  --markv-chart-highlight: var(--markv-primary-400); /* ponto enfatizado */
+
+  /* estrutura — eixos, grid, tracks, value labels */
+  --markv-chart-grid: var(--markv-surface-300); /* gridlines horizontais */
+  --markv-chart-axis: var(--markv-surface-400); /* baseline / régua do eixo */
+  --markv-chart-track: var(--markv-surface-200); /* track de progresso / gauge */
+  --markv-chart-label: var(--markv-text-400); /* labels de categoria/tick */
+  --markv-chart-value: var(--markv-text-700); /* value labels enfatizados */
+  --markv-chart-area: rgba(67, 146, 94, 0.12); /* fill de área (line chart) */
+}
+
+/*
+ * Gráficos no escuro — Brand Book "Dark Mode Compass". Verde carrega o
+ * significado; gridlines em branco a 5% (nunca fortes); área com verde a 15%.
+ * Só clareamos as séries que sumiriam no fundo escuro (o verde profundo
+ * primary-900 vira o verde-claro) e afinamos grid/eixo/área/track — o resto
+ * herda a inversão automática de surface/text. Seletor :root[data-theme] para
+ * vencer o :root default. (Sem hex novo: tudo via var() ou o rgba de brand.)
+ */
+:root[data-theme="dark"] {
+  --markv-chart-1: var(--markv-primary-500); /* base/barras — verde mais vivo no escuro */
+  --markv-chart-3: var(--markv-primary-300); /* substitui o verde profundo (some no fundo) */
+  --markv-chart-grid: rgba(255, 255, 255, 0.05); /* gridlines faint (brand) */
+  --markv-chart-axis: rgba(255, 255, 255, 0.09); /* baseline sutil */
+  --markv-chart-track: var(--markv-surface-100); /* track afundado (#10150f) */
+  --markv-chart-area: rgba(67, 146, 94, 0.15); /* fill de área (brand) */
+}

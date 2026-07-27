@@ -40,7 +40,7 @@ export function AvatarFallback({
     <AvatarPrimitive.Fallback
       className={cn(
         "flex h-full w-full items-center justify-center",
-        "text-xs font-semibold text-markv-light bg-markv/20",
+        "text-xs font-semibold text-markv-primary-400 bg-markv-primary-700/20",
         className
       )}
       {...props}
