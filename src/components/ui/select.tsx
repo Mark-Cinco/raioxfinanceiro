@@ -78,7 +78,7 @@ export function SelectItem({
       className={cn(
         "relative flex w-full cursor-pointer select-none items-center",
         "rounded-sm py-2 pl-3 pr-8 text-sm text-foreground outline-none",
-        "focus:bg-muted data-[state=checked]:text-markv-light",
+        "focus:bg-muted data-[state=checked]:text-markv-primary-400",
         "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
         className
       )}
@@ -86,7 +86,7 @@ export function SelectItem({
     >
       <span className="absolute right-2 flex h-4 w-4 items-center justify-center">
         <SelectPrimitive.ItemIndicator>
-          <Check className="h-3.5 w-3.5 text-markv-light" />
+          <Check className="h-3.5 w-3.5 text-markv-primary-400" />
         </SelectPrimitive.ItemIndicator>
       </span>
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>

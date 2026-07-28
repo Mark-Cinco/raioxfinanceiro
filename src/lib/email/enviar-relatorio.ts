@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { MARKV } from "@/lib/brand/tokens";
 
 const FROM_EMAIL =
   process.env.EMAIL_FROM ?? "Raio-X Financeiro <onboarding@resend.dev>";
@@ -42,24 +43,24 @@ export async function enviarRelatorioPorEmail(
   );
 }
 
-function gerarHtmlEmail(linkRelatorio: string): string {
+export function gerarHtmlEmail(linkRelatorio: string): string {
   return `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 </head>
-<body style="margin: 0; padding: 0; background-color: #0A0A0A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+<body style="margin: 0; padding: 0; background-color: ${MARKV.deckBg}; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
   <div style="max-width: 560px; margin: 0 auto; padding: 40px 24px;">
     <div style="margin-bottom: 32px;">
-      <span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #14B866; text-transform: uppercase;">MARK V</span>
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: ${MARKV.deckHighlight}; text-transform: uppercase;">MARK V</span>
     </div>
 
-    <h1 style="font-size: 22px; font-weight: 700; color: #FAFAFA; margin: 0 0 16px 0; line-height: 1.3;">
+    <h1 style="font-size: 22px; font-weight: 700; color: ${MARKV.deckFg}; margin: 0 0 16px 0; line-height: 1.3;">
       Seu Raio-X Financeiro está pronto
     </h1>
 
-    <p style="font-size: 14px; color: #A1A1AA; line-height: 1.6; margin: 0 0 24px 0;">
+    <p style="font-size: 14px; color: ${MARKV.deckMuted}; line-height: 1.6; margin: 0 0 24px 0;">
       O relatório completo da maturidade financeira da sua empresa já está disponível.
       São 14 páginas com análise detalhada, pontos de atenção e um plano de ação
       personalizado para os próximos 90 dias.
@@ -67,23 +68,23 @@ function gerarHtmlEmail(linkRelatorio: string): string {
 
     <div style="margin: 32px 0;">
       <a href="${linkRelatorio}"
-         style="display: inline-block; background-color: #0F5F3F; color: #FAFAFA; font-size: 14px; font-weight: 600; text-decoration: none; padding: 12px 32px; border-radius: 6px;">
+         style="display: inline-block; background-color: ${MARKV.primary700}; color: ${MARKV.inkOnStrong}; font-size: 14px; font-weight: 600; text-decoration: none; padding: 12px 32px; border-radius: 6px;">
         Acessar meu relatório
       </a>
     </div>
 
-    <p style="font-size: 13px; color: #71717A; line-height: 1.5; margin: 0 0 8px 0;">
+    <p style="font-size: 13px; color: ${MARKV.deckMuted}; line-height: 1.5; margin: 0 0 8px 0;">
       Se o botão não funcionar, copie e cole este link no navegador:
     </p>
-    <p style="font-size: 12px; color: #52525B; word-break: break-all; margin: 0 0 32px 0;">
+    <p style="font-size: 12px; color: ${MARKV.deckMuted}; word-break: break-all; margin: 0 0 32px 0;">
       ${linkRelatorio}
     </p>
 
-    <div style="border-top: 1px solid #27272A; padding-top: 24px; margin-top: 32px;">
-      <p style="font-size: 12px; color: #52525B; margin: 0 0 4px 0;">
+    <div style="border-top: 1px solid ${MARKV.deckHairline}; padding-top: 24px; margin-top: 32px;">
+      <p style="font-size: 12px; color: ${MARKV.deckMuted}; margin: 0 0 4px 0;">
         MARK V &mdash; Finanças, Controladoria &amp; Conselho
       </p>
-      <p style="font-size: 12px; color: #52525B; margin: 0;">
+      <p style="font-size: 12px; color: ${MARKV.deckMuted}; margin: 0;">
         contato@markv.com.br
       </p>
     </div>

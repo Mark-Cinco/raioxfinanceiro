@@ -30,7 +30,7 @@ export function AccordionTrigger({
         className={cn(
           "flex flex-1 items-center justify-between py-5 text-left",
           "text-sm font-medium text-foreground",
-          "transition-all hover:text-markv-light",
+          "transition-all hover:text-markv-primary-400",
           "[&[data-state=open]>svg]:rotate-180",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm",
           className

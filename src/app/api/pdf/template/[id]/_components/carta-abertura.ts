@@ -1,13 +1,14 @@
 import { wrapPage } from "./shared";
+import { MARKV } from "@/lib/brand/tokens";
 
 export function renderCartaAbertura(nomeEmpresa: string): string {
   const content = `
   <div style="padding-top: 25mm; max-width: 140mm;">
-    <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 24px; color: #FAFAFA;">
+    <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 24px; color: ${MARKV.deckFg};">
       Prezado(a) gestor(a),
     </h2>
 
-    <div style="font-size: 11px; line-height: 1.8; color: #D4D4D8;">
+    <div style="font-size: 11px; line-height: 1.8; color: ${MARKV.deckFg};">
       <p style="margin-bottom: 16px;">
         Você acaba de dar um passo que a maioria dos donos de empresa adia por anos: olhar
         para a maturidade financeira do seu negócio com honestidade.
@@ -40,9 +41,9 @@ export function renderCartaAbertura(nomeEmpresa: string): string {
 
       <p>Boa leitura.</p>
 
-      <div style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #27272A;">
-        <p style="font-size: 12px; font-weight: 600; color: #14B866; margin-bottom: 4px;">MARK V</p>
-        <p style="font-size: 10px; color: #71717A;">Finanças, Controladoria &amp; Conselho</p>
+      <div style="margin-top: 32px; padding-top: 16px; border-top: 1px solid ${MARKV.deckHairline};">
+        <p style="font-size: 12px; font-weight: 600; color: ${MARKV.deckHighlight}; margin-bottom: 4px;">MARK V</p>
+        <p style="font-size: 10px; color: ${MARKV.deckMuted};">Finanças, Controladoria &amp; Conselho</p>
       </div>
     </div>
   </div>`;

@@ -22,7 +22,9 @@ import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { SplineBackground } from "@/components/immersive/spline-background";
+import { Header } from "@/components/layout/header";
+import { Footer } from "@/components/layout/footer";
+import { Badge } from "@/components/ui/badge";
 
 export const metadata: Metadata = {
   title: "Raio-X Compass | Diagnóstico financeiro para PMEs",
@@ -203,27 +205,21 @@ function PesoBadge({ peso }: { peso: number }) {
 export default function Home() {
   return (
     <main className="relative min-h-screen bg-background overflow-hidden">
-      <SplineBackground
-        className="fixed inset-0 pointer-events-none"
-        overlayClassName="fixed inset-0 bg-black/50 z-[1] pointer-events-none"
-      />
-
-      <div className="relative z-10">
+      <Header />
 
       {/* ── Block 1: Hero ─────────────────────────────────────────────────── */}
-      <section className="px-4 pt-24 pb-20">
-        <div className="flex flex-col items-center justify-center text-center">
-          <div className="flex items-center gap-2 mb-8">
-            <div className="h-6 w-1 rounded-full bg-markv" />
-            <span className="text-sm font-semibold tracking-widest text-muted-foreground uppercase">
-              MARK V
-            </span>
-          </div>
+      <section className="relative px-4 pt-24 pb-20 overflow-hidden">
+        <div
+          aria-hidden
+          className="absolute inset-x-0 top-0 h-[480px] opacity-20 [background:var(--markv-gradient)] [mask-image:linear-gradient(to_bottom,black,transparent)]"
+        />
+        <div className="relative flex flex-col items-center justify-center text-center">
+          <span className="markv-wordmark text-sm text-muted-foreground mb-8">MARK V</span>
 
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl max-w-3xl mb-6 leading-[1.05]">
             Seu faturamento cresceu.
             <br />
-            <span className="text-markv-light">O lucro não acompanhou.</span>
+            <span className="text-markv-primary-400">O lucro não acompanhou.</span>
           </h1>
 
           <p className="text-lg text-muted-foreground max-w-xl mb-10 leading-relaxed">
@@ -254,7 +250,7 @@ export default function Home() {
       <section className="py-20 px-4">
         <div className="mx-auto max-w-2xl">
           <div className="text-center mb-10">
-            <p className="text-xs font-semibold text-markv-light tracking-wider uppercase mb-2">
+            <p className="text-xs font-semibold text-markv-primary-400 tracking-wider uppercase mb-2">
               Exemplo de resultado
             </p>
             <h2 className="text-2xl font-bold mb-3">
@@ -270,7 +266,7 @@ export default function Home() {
             {/* Score header */}
             <div className="flex items-start justify-between mb-6">
               <div>
-                <p className="text-[10px] font-semibold text-markv-light tracking-widest uppercase">
+                <p className="text-[10px] font-semibold text-markv-primary-400 tracking-widest uppercase">
                   Score Compass
                 </p>
                 <div className="flex items-baseline gap-2 mt-1">
@@ -279,9 +275,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="text-right">
-                <span className="inline-block px-2.5 py-1 rounded-md bg-orange-500/10 border border-orange-500/30 text-orange-400 text-xs font-semibold">
-                  Frágil
-                </span>
+                <Badge variant="warning" className="font-semibold">Frágil</Badge>
                 <p className="text-xs text-muted-foreground mt-2 max-w-[180px] leading-snug">
                   Empresa funcionando no improviso
                 </p>
@@ -300,7 +294,7 @@ export default function Home() {
                         {area.nome}
                       </span>
                       {area.critico && (
-                        <span className="text-[9px] font-semibold text-orange-400 uppercase tracking-wide">
+                        <span className="text-[9px] font-semibold text-markv-warning-accent uppercase tracking-wide">
                           crítico
                         </span>
                       )}
@@ -313,8 +307,8 @@ export default function Home() {
                     <div
                       className={
                         area.critico
-                          ? "h-full rounded-full bg-orange-500"
-                          : "h-full rounded-full bg-markv"
+                          ? "h-full rounded-full bg-markv-warning-500"
+                          : "h-full rounded-full bg-markv-primary-700"
                       }
                       style={{ width: `${area.score}%` }}
                     />
@@ -327,7 +321,7 @@ export default function Home() {
 
             {/* Biggest risk */}
             <div className="rounded-md bg-muted/40 border border-border p-3">
-              <p className="text-[10px] font-semibold text-markv-light uppercase tracking-wider mb-1">
+              <p className="text-[10px] font-semibold text-markv-primary-400 uppercase tracking-wider mb-1">
                 Maior fragilidade identificada
               </p>
               <p className="text-xs text-muted-foreground leading-relaxed">
@@ -359,7 +353,7 @@ export default function Home() {
                 key={sintoma}
                 className="flex items-start gap-3 rounded-lg border border-border bg-card p-4"
               >
-                <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-markv/60 shrink-0" />
+                <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-markv-primary-700/60 shrink-0" />
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   {sintoma}
                 </p>
@@ -385,12 +379,12 @@ export default function Home() {
             {PASSOS.map((passo) => (
               <div
                 key={passo.num}
-                className="rounded-lg border border-border bg-card p-6 transition-colors hover:border-zinc-700"
+                className="rounded-lg border border-border bg-card p-6 transition-colors hover:border-markv-surface-400"
               >
-                <span className="text-xs font-semibold text-markv-light tracking-wider tabular-nums">
+                <span className="text-xs font-semibold text-markv-primary-400 tracking-wider tabular-nums">
                   PASSO {passo.num}
                 </span>
-                <h3 className="text-base font-semibold text-foreground mt-2 mb-3">
+                <h3 className="text-base font-bold text-foreground mt-2 mb-3">
                   {passo.titulo}
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
@@ -424,7 +418,7 @@ export default function Home() {
                 key={pilar.rotulo}
                 className={
                   pilar.ativo
-                    ? "rounded-lg border border-markv/60 bg-markv/5 p-5"
+                    ? "rounded-lg border border-markv-primary-700/60 bg-markv-primary-700/5 p-5"
                     : "rounded-lg border border-border bg-card p-5"
                 }
               >
@@ -435,19 +429,19 @@ export default function Home() {
                   <span
                     className={
                       pilar.ativo
-                        ? "text-xs font-bold tracking-wider text-markv-light"
+                        ? "text-xs font-bold tracking-wider text-markv-primary-400"
                         : "text-xs font-bold tracking-wider text-foreground"
                     }
                   >
                     {pilar.rotulo}
                   </span>
                   {pilar.ativo && (
-                    <span className="text-[9px] font-semibold text-markv-light bg-markv/10 border border-markv/30 px-1.5 py-0.5 rounded-full">
+                    <span className="text-[9px] font-semibold text-markv-primary-400 bg-markv-primary-700/10 border border-markv-primary-700/30 px-1.5 py-0.5 rounded-full">
                       você está aqui
                     </span>
                   )}
                 </div>
-                <h3 className="text-sm font-semibold text-foreground mb-2 leading-tight">
+                <h3 className="text-sm font-bold text-foreground mb-2 leading-tight">
                   {pilar.titulo}
                 </h3>
                 <p
@@ -484,15 +478,15 @@ export default function Home() {
             {AREAS.map((area) => (
               <div
                 key={area.id}
-                className="rounded-lg border border-border bg-card p-5 transition-colors hover:border-zinc-700 group"
+                className="rounded-lg border border-border bg-card p-5 transition-colors hover:border-markv-surface-400 group"
               >
                 <div className="flex items-center justify-between mb-4">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-md bg-markv/80 text-[11px] font-bold text-white tabular-nums">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-md bg-markv-primary-700/80 text-[11px] font-bold text-markv-text-50 tabular-nums">
                     0{area.numero}
                   </div>
                   <PesoBadge peso={area.peso} />
                 </div>
-                <h3 className="text-sm font-semibold text-foreground mb-2 leading-tight">
+                <h3 className="text-sm font-bold text-foreground mb-2 leading-tight">
                   {area.nome}
                 </h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">
@@ -510,7 +504,7 @@ export default function Home() {
       <section className="py-20 px-4">
         <div className="mx-auto max-w-xl">
           <div className="text-center mb-8">
-            <p className="text-xs font-semibold text-markv-light tracking-wider uppercase mb-2">
+            <p className="text-xs font-semibold text-markv-primary-400 tracking-wider uppercase mb-2">
               Sem custo
             </p>
             <h2 className="text-2xl font-bold mb-3">
@@ -521,16 +515,16 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="rounded-lg border border-markv/30 bg-markv/5 p-6">
+          <div className="rounded-lg border border-markv-primary-700/30 bg-markv-primary-700/5 p-6">
             <ul className="space-y-3">
               {GRATUITO_ITEMS.map((item) => (
                 <li
                   key={item}
                   className="flex items-start gap-3 text-sm text-foreground"
                 >
-                  <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-markv/20 border border-markv/40">
+                  <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-markv-primary-700/20 border border-markv-primary-700/40">
                     <Check
-                      className="h-3 w-3 text-markv-light"
+                      className="h-3 w-3 text-markv-primary-400"
                       strokeWidth={3}
                     />
                   </div>
@@ -562,14 +556,14 @@ export default function Home() {
               <HoverCard key={i} openDelay={150} closeDelay={100}>
                 <HoverCardTrigger asChild>
                   <div className="flex items-start gap-3 p-3 rounded-md border border-transparent hover:border-border hover:bg-card transition-all cursor-help">
-                    <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-markv/20 border border-markv/40">
-                      <Check className="h-3 w-3 text-markv-light" strokeWidth={3} />
+                    <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-markv-primary-700/20 border border-markv-primary-700/40">
+                      <Check className="h-3 w-3 text-markv-primary-400" strokeWidth={3} />
                     </div>
                     <p className="text-sm text-foreground">{item.titulo}</p>
                   </div>
                 </HoverCardTrigger>
                 <HoverCardContent>
-                  <p className="text-xs font-semibold text-markv-light uppercase tracking-wider mb-2">
+                  <p className="text-xs font-semibold text-markv-primary-400 uppercase tracking-wider mb-2">
                     {item.titulo}
                   </p>
                   <p className="text-sm text-muted-foreground leading-relaxed">
@@ -625,9 +619,9 @@ export default function Home() {
                     key={cred}
                     className="flex items-start gap-2 text-sm text-muted-foreground"
                   >
-                    <div className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-markv/20 border border-markv/40">
+                    <div className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-markv-primary-700/20 border border-markv-primary-700/40">
                       <Check
-                        className="h-2.5 w-2.5 text-markv-light"
+                        className="h-2.5 w-2.5 text-markv-primary-400"
                         strokeWidth={3}
                       />
                     </div>
@@ -636,7 +630,7 @@ export default function Home() {
                 ))}
               </ul>
 
-              <p className="text-xs text-muted-foreground leading-relaxed border-l-2 border-markv/40 pl-3 mb-6">
+              <p className="text-xs text-muted-foreground leading-relaxed border-l-2 border-markv-primary-700/40 pl-3 mb-6">
                 O Raio-X Compass foi construído a partir do mesmo framework que
                 a MARK V aplica nas consultorias. Não é um questionário
                 genérico. É o diagnóstico que a gente faria antes de qualquer
@@ -680,7 +674,7 @@ export default function Home() {
                 key={caso.contexto}
                 className="rounded-lg border border-border bg-card p-5"
               >
-                <p className="text-[10px] font-semibold text-markv-light uppercase tracking-wider mb-3">
+                <p className="text-[10px] font-semibold text-markv-primary-400 uppercase tracking-wider mb-3">
                   {caso.contexto}
                 </p>
                 <p className="text-sm text-muted-foreground leading-relaxed">
@@ -720,14 +714,14 @@ export default function Home() {
                 key={ancora}
                 className={
                   i === ANCORAS.length - 1
-                    ? "flex items-start gap-3 rounded-md border border-markv/40 bg-markv/5 p-3"
+                    ? "flex items-start gap-3 rounded-md border border-markv-primary-700/40 bg-markv-primary-700/5 p-3"
                     : "flex items-start gap-3 rounded-md border border-border bg-card p-3"
                 }
               >
                 <span
                   className={
                     i === ANCORAS.length - 1
-                      ? "text-[11px] font-bold text-markv-light tabular-nums mt-0.5"
+                      ? "text-[11px] font-bold text-markv-primary-400 tabular-nums mt-0.5"
                       : "text-[11px] font-bold text-muted-foreground tabular-nums mt-0.5"
                   }
                 >
@@ -747,8 +741,8 @@ export default function Home() {
           </ul>
 
           {/* Pricing card */}
-          <div className="mx-auto max-w-md rounded-xl border border-markv/50 bg-card p-8 text-center">
-            <p className="text-xs font-semibold text-markv-light tracking-wider uppercase mb-4">
+          <div className="mx-auto max-w-md rounded-xl border border-markv-primary-700/50 bg-card p-8 text-center">
+            <p className="text-xs font-semibold text-markv-primary-400 tracking-wider uppercase mb-4">
               Relatório completo Compass
             </p>
             <div className="flex items-baseline justify-center gap-1 mb-2">
@@ -826,26 +820,7 @@ export default function Home() {
 
       <Separator />
 
-      {/* ── Footer ────────────────────────────────────────────────────────── */}
-      <footer className="py-8 px-4">
-        <div className="mx-auto max-w-4xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-          <div className="flex items-center gap-2">
-            <div className="h-4 w-0.5 rounded-full bg-markv" />
-            <span className="font-medium text-foreground">MARK V</span>
-            <span>Finanças, Controladoria &amp; Conselho</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <a
-              href="mailto:contato@markv.com.br"
-              className="hover:text-foreground transition-colors"
-            >
-              contato@markv.com.br
-            </a>
-            <span>&copy; {new Date().getFullYear()}</span>
-          </div>
-        </div>
-      </footer>
-      </div>
+      <Footer />
     </main>
   );
 }

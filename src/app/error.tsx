@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 export default function GlobalError({
@@ -11,7 +12,7 @@ export default function GlobalError({
   return (
     <main className="min-h-screen flex items-center justify-center px-4">
       <div className="text-center max-w-md">
-        <p className="text-sm font-medium text-red-500 tracking-wider uppercase mb-4">
+        <p className="text-sm font-medium text-markv-danger-accent tracking-wider uppercase mb-4">
           Erro
         </p>
         <h1 className="text-3xl font-bold text-foreground mb-3">
@@ -25,7 +26,7 @@ export default function GlobalError({
             Tentar novamente
           </Button>
           <Button asChild className="cursor-pointer">
-            <a href="/">Voltar ao início</a>
+            <Link href="/">Voltar ao início</Link>
           </Button>
         </div>
       </div>

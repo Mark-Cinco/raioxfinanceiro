@@ -1,0 +1,315 @@
+/*
+ * MARK V — design tokens (única fonte de cor do projeto).
+ *
+ * Fontes canônicas:
+ *   1. MARK-V_GUIDE (Google Drive): primary 500 = #43925E, 700 = #176E54,
+ *      900 = #1E403E. Neutro base do guia = #EDEDED.
+ *   2. Mark-Cinco/raioxfinanceiro tailwind.config — referência estrutural
+ *      das chaves (primary, secondary, neutral, dark).
+ *
+ * Tons intermediários (50/100/200/300/400/600/800) foram interpolados a partir
+ * dos âncoras do brand guide preservando contraste WCAG AA contra surface.50.
+ *
+ * Tokens *--markv-dark-** e o bloco [data-theme="dark"] estão ATIVOS desde
+ * PM-41: o ThemeToggle (UserMenu) estampa data-theme no <html> e os aliases
+ * semânticos propagam o override. Não recriar tokens dark aqui.
+ */
+
+:root {
+  /* primary — verdes da marca (âncoras 500/700/900 do MARK-V_GUIDE) */
+  --markv-primary-50: #ecf5ef;
+  --markv-primary-100: #d1e8da;
+  --markv-primary-200: #a6d1b8;
+  --markv-primary-300: #7bba96;
+  --markv-primary-400: #5da678;
+  --markv-primary-500: #43925e;
+  --markv-primary-600: #2d8055;
+  --markv-primary-700: #176e54;
+  --markv-primary-800: #195749;
+  --markv-primary-900: #1e403e;
+
+  /* secondary — placeholder coerente; valores finais dependem de extensão do brand guide */
+  --markv-secondary-50: #fbf7ee;
+  --markv-secondary-100: #f5ecd4;
+  --markv-secondary-200: #ebd9a9;
+  --markv-secondary-300: #dfc07e;
+  --markv-secondary-400: #d2a957;
+  --markv-secondary-500: #c18f3a;
+  --markv-secondary-600: #a57530;
+  --markv-secondary-700: #835b26;
+  --markv-secondary-800: #5f421e;
+  --markv-secondary-900: #3e2b14;
+
+  /* success — alias do primary via var() (qualquer mudança em primary propaga aqui).
+     Use success-* quando significar feedback de sucesso; primary-* para identidade/CTA. */
+  --markv-success-50: var(--markv-primary-50);
+  --markv-success-100: var(--markv-primary-100);
+  --markv-success-200: var(--markv-primary-200);
+  --markv-success-300: var(--markv-primary-300);
+  --markv-success-400: var(--markv-primary-400);
+  --markv-success-500: var(--markv-primary-500);
+  --markv-success-600: var(--markv-primary-600);
+  --markv-success-700: var(--markv-primary-700);
+  --markv-success-800: var(--markv-primary-800);
+  --markv-success-900: var(--markv-primary-900);
+
+  /* warning — amber */
+  --markv-warning-50: #fffaeb;
+  --markv-warning-100: #fff1c5;
+  --markv-warning-200: #fee08a;
+  --markv-warning-300: #fdcc4c;
+  --markv-warning-400: #fbb924;
+  --markv-warning-500: #e8a40d;
+  --markv-warning-600: #c58308;
+  --markv-warning-700: #9c620a;
+  --markv-warning-800: #80500e;
+  --markv-warning-900: #4d2e07;
+
+  /* danger — red */
+  --markv-danger-50: #fef2f2;
+  --markv-danger-100: #fee2e2;
+  --markv-danger-200: #fecaca;
+  --markv-danger-300: #fca5a5;
+  --markv-danger-400: #f87171;
+  --markv-danger-500: #ef4444;
+  --markv-danger-600: #dc2626;
+  --markv-danger-700: #b91c1c;
+  --markv-danger-800: #991b1b;
+  --markv-danger-900: #7f1d1d;
+
+  /* neutral — cinzas (âncora neutral.100 = #EDEDED do brand guide) */
+  --markv-neutral-50: #fafafa;
+  --markv-neutral-100: #ededed;
+  --markv-neutral-200: #d4d4d4;
+  --markv-neutral-300: #b5b5b5;
+  --markv-neutral-400: #969696;
+  --markv-neutral-500: #767676;
+  --markv-neutral-600: #5c5c5c;
+  --markv-neutral-700: #424242;
+  --markv-neutral-800: #2a2a2a;
+  --markv-neutral-900: #171717;
+
+  /* surface — backgrounds de página/card/elevações */
+  --markv-surface-50: #ffffff;
+  --markv-surface-100: #fafafa;
+  --markv-surface-200: #f4f4f4;
+  --markv-surface-300: #ededed;
+  --markv-surface-400: #dedede;
+  --markv-surface-500: #b5b5b5;
+  --markv-surface-600: #767676;
+  --markv-surface-700: #424242;
+  --markv-surface-800: #2a2a2a;
+  --markv-surface-900: #171717;
+
+  /* text — escala de tinta para texto */
+  --markv-text-50: #ffffff;
+  --markv-text-100: #fafafa;
+  --markv-text-200: #ededed;
+  --markv-text-300: #b5b5b5;
+  --markv-text-400: #767676;
+  --markv-text-500: #424242;
+  --markv-text-600: #2a2a2a;
+  --markv-text-700: #171717;
+  --markv-text-800: #0f0f0f;
+  --markv-text-900: #000000;
+
+  /* dark.* — primitivos da escala dark (ativa desde PM-41 via data-theme) */
+  --markv-dark-50: #1e2a25;
+  --markv-dark-100: #1b2622;
+  --markv-dark-200: #18221f;
+  --markv-dark-300: #161e1c;
+  --markv-dark-400: #131a18;
+  --markv-dark-500: #111614;
+  --markv-dark-600: #0e1311;
+  --markv-dark-700: #0b0f0d;
+  --markv-dark-800: #080b0a;
+  --markv-dark-900: #050706;
+}
+
+/*
+ * Dark theme — Brand Book "Dark Mode Compass" (fonte: claude.ai/design
+ * "Mark V Dark Mode Integration"). Recalibra 1:1 os valores do dark ao brand
+ * book: superfícies aubergine-carvão, hairlines, seis níveis de tinta e verdes
+ * de identidade. O ThemeToggle estampa data-theme="dark" no <html>; estes
+ * overrides das escalas surface/text propagam pelos aliases semânticos.
+ *
+ * Seletor :root[data-theme="dark"] (especificidade 0,2,0) é MAIS específico
+ * que o :root dos aliases logo abaixo (0,1,0) — garante que o dark vença o
+ * default light dos tokens soft/accent/--markv-bg, independentemente da ordem.
+ *
+ * Elevação por tom + hairline (nunca sombra forte): página (--markv-bg) é o
+ * degrau mais escuro; cards/chrome ficam em surface-50, um passo acima.
+ * (Cuidado: nao usar a sequencia asterisco-barra em comentario aqui — fecha
+ * o comentario e o lightningcss dropa este bloco inteiro do build.)
+ */
+:root[data-theme="dark"] {
+  /* página — degrau mais escuro, ABAIXO dos cards (body usa var(--markv-bg)) */
+  --markv-bg: #0a0e0c;
+
+  /* superfícies: card/painel/topbar/sidebar/dialog em -50 (um passo acima da
+     página); -100 são insets/cabeçalho de tabela/hover (afundam); -200/-300
+     carregam as hairlines; do -400 em diante sobe até tinta clara. */
+  --markv-surface-50: #141a17; /* card · painel · topbar · sidebar · dialog */
+  --markv-surface-100: #10150f; /* inset · cabeçalho de tabela · hover (afunda) */
+  --markv-surface-200: #223029; /* hairline de card · fill neutro (badge/2ário/skeleton) */
+  --markv-surface-300: #2a3730; /* borda forte · input · trigger de select */
+  --markv-surface-400: #3a4a42;
+  --markv-surface-500: #4f625a;
+  --markv-surface-600: #6b8378;
+  --markv-surface-700: #8fa79c;
+  --markv-surface-800: #bcc9c2;
+  --markv-surface-900: #e9efe9;
+
+  /* tinta: -50 é ink CLARO sobre cor forte (texto do CTA verde / danger —
+     brand #EAFFF2); -100/-200 são superfície/borda (uso raro de text-* como
+     fundo, ex.: tabela de políticas); de -300 a -900 sobe do faint ao branco. */
+  --markv-text-50: #eafff2; /* ink sobre CTA/danger/step ativo */
+  --markv-text-100: #10150f; /* fundo (bg-markv-text-100) */
+  --markv-text-200: #223029; /* borda (border-markv-text-200) */
+  --markv-text-300: #66756d; /* faint · separador de breadcrumb */
+  --markv-text-400: #93a29a; /* muted · labels · helper · descrições */
+  --markv-text-500: #aab8b0; /* cabeçalho de coluna · breadcrumb · kbd */
+  --markv-text-600: #cdd8d1; /* secundário · valores de tabela */
+  --markv-text-700: #e9efe9; /* corpo · títulos */
+  --markv-text-800: #f4f7f5;
+  --markv-text-900: #ffffff;
+
+  /* semânticos — brand book. Verde/sucesso é a própria marca (escala primary,
+     não inverte). Amarelo e coral só clareiam onde viram indicador solto. */
+  --markv-danger-500: #d66b63; /* indicador/erro (dots, borda de input inválido) */
+  --markv-danger-600: #b0413a; /* botão danger / destructive */
+  --markv-danger-700: #983831; /* hover do botão danger */
+  --markv-warning-500: #d9920f; /* indicador de alerta (dots, barras, meter) */
+
+  /* soft de aviso (badge/alert/chip) — tint translúcido + tinta clara (brand).
+     primary=success. Contraste tinta/fundo >= 4.5:1 (WCAG AA). */
+  --markv-primary-soft: rgba(45, 128, 85, 0.16);
+  --markv-primary-soft-fg: #a6d1b8;
+  --markv-primary-soft-border: rgba(93, 166, 120, 0.35);
+  --markv-success-soft: var(--markv-primary-soft);
+  --markv-success-soft-fg: var(--markv-primary-soft-fg);
+  --markv-success-soft-border: var(--markv-primary-soft-border);
+  --markv-warning-soft: rgba(197, 131, 8, 0.14);
+  --markv-warning-soft-fg: #e0a740;
+  --markv-warning-soft-border: rgba(197, 131, 8, 0.4);
+  --markv-danger-soft: rgba(214, 107, 99, 0.12);
+  --markv-danger-soft-fg: #e08a83;
+  --markv-danger-soft-border: rgba(214, 107, 99, 0.4);
+  --markv-secondary-soft: #2e2510;
+  --markv-secondary-soft-fg: #ebd9a9;
+  --markv-secondary-soft-border: #6a5326;
+
+  /* accent — texto/ícone de status SOLTO na superfície da página (fora de
+     aviso). Claro no dark p/ legibilidade sobre fundo escuro (AA >= 4.5:1). */
+  --markv-primary-accent: #7bba96;
+  --markv-success-accent: var(--markv-primary-accent);
+  --markv-warning-accent: #e0a740;
+  --markv-danger-accent: #e08a83;
+  --markv-secondary-accent: #dfc07e;
+}
+
+/*
+ * Aliases semânticos MARK V — fronteira para shadcn-vars.css.
+ *
+ * shadcn injeta vars semânticas (--background, --primary, --border, …) que
+ * NÃO podem viver em globals.css. Em vez disso, src/styles/shadcn-vars.css
+ * (importado SOMENTE por src/components/compass/_shadcn-isolation.css)
+ * remapeia cada var do shadcn para um destes aliases, e estes apontam para
+ * a escala MARK V acima. Resultado: a escala continua única; o shadcn nunca
+ * toca um hex; trocar paleta = mexer só nas escalas.
+ *
+ * --markv-ink-light / --markv-ink-dark são primitivos de tinta CONSTANTE
+ * (não invertem entre temas). Servem para "texto sobre cor forte" — por
+ * isso *-fg e text-on-* apontam para ink-light, não para surface-* ou
+ * text-* (que invertem e quebram contraste no dark).
+ *
+ * Encadeamento dark: os aliases que apontam para surface-* / text-* propagam
+ * automaticamente o override declarado em [data-theme="dark"]. Os aliases
+ * que apontam para ink-light/ink-dark NÃO invertem — exatamente o que se
+ * espera para tinta sobre cor saturada.
+ */
+:root {
+  /* Tinta constante — não inverte entre temas. */
+  --markv-ink-light: #ffffff;
+  --markv-ink-dark: #0f1715;
+
+  /* Aliases semânticos (ordem: estrutura → estado). */
+  --markv-bg: var(--markv-surface-50);
+  --markv-fg: var(--markv-text-700);
+  --markv-surface: var(--markv-surface-100);
+  --markv-surface-fg: var(--markv-text-700);
+  --markv-muted: var(--markv-surface-200);
+  --markv-muted-fg: var(--markv-text-400);
+  --markv-border: var(--markv-surface-300);
+  --markv-ring: var(--markv-primary-400);
+  --markv-primary: var(--markv-primary-700);
+  --markv-primary-fg: var(--markv-ink-light);
+  --markv-danger: var(--markv-danger-600);
+  --markv-danger-fg: var(--markv-ink-light);
+  --markv-text-on-primary: var(--markv-ink-light);
+  --markv-text-on-danger: var(--markv-ink-light);
+  --markv-radius: 0.5rem;
+
+  /* soft de aviso — LIGHT: espelha o tint atual (-50 bg / -900 tinta / -200
+     borda), então o claro fica idêntico. O dark override (acima) inverte. */
+  --markv-primary-soft: var(--markv-primary-50);
+  --markv-primary-soft-fg: var(--markv-primary-900);
+  --markv-primary-soft-border: var(--markv-primary-200);
+  --markv-success-soft: var(--markv-success-50);
+  --markv-success-soft-fg: var(--markv-success-900);
+  --markv-success-soft-border: var(--markv-success-200);
+  --markv-warning-soft: var(--markv-warning-50);
+  --markv-warning-soft-fg: var(--markv-warning-900);
+  --markv-warning-soft-border: var(--markv-warning-200);
+  --markv-danger-soft: var(--markv-danger-50);
+  --markv-danger-soft-fg: var(--markv-danger-900);
+  --markv-danger-soft-border: var(--markv-danger-200);
+  --markv-secondary-soft: var(--markv-secondary-50);
+  --markv-secondary-soft-fg: var(--markv-secondary-900);
+  --markv-secondary-soft-border: var(--markv-secondary-200);
+
+  /* accent — LIGHT = degrau dominante de cada hue (primary-700, danger-600),
+     então o claro fica idêntico. O dark override (acima) clareia. */
+  --markv-primary-accent: var(--markv-primary-700);
+  --markv-success-accent: var(--markv-success-700);
+  --markv-warning-accent: var(--markv-warning-700);
+  --markv-danger-accent: var(--markv-danger-600);
+  --markv-secondary-accent: var(--markv-secondary-700);
+
+  /* aubergine-slate — hue extra on-brand para data-viz e superfícies de relatório */
+  --markv-aubergine: #6a6577;
+
+  /* Pillar accent tokens (Compass Flow .rd-* layer) — derivados dos tokens MARK V */
+  --rd-strategy:      var(--markv-aubergine);
+  --rd-strategy-soft: #efeef2;
+  --rd-budget:        var(--markv-primary-700);
+  --rd-budget-soft:   var(--markv-primary-50);
+  /* sage (chart-2). secondary-600 colidia com o ocre de --rd-reports: os dois
+     dots ficavam indistinguiveis, sobretudo no dark (a camada .rd-* nao inverte).
+     Os quatro pilares agora usam a categorica sancionada de charts.css:
+     aubergine (5) / verde ancora (1) / sage (2) / ocre (4) — sem rainbow. */
+  --rd-actuals:       var(--markv-primary-400);
+  --rd-actuals-soft:  var(--markv-primary-50);
+  --rd-reports:       var(--markv-warning-600);
+  --rd-reports-soft:  var(--markv-warning-50);
+
+  /* gradiente da marca — três verdes a 135° (MARK-V_GUIDE). Painéis hero/login. */
+  --markv-gradient: linear-gradient(135deg, #43925e 0%, #176e54 52%, #1e403e 100%);
+  --markv-gradient-soft: linear-gradient(135deg, #5da678 0%, #2d8055 100%);
+
+  /*
+   * Superfície de relatório/deck (RELATÓRIOS — Relatório de Fechamento).
+   * Os decks MARK V são ESCUROS: base aubergine-charcoal, marca-d'água V em
+   * gradiente verde, tipografia Gontserrat branca/verde. Distinto da UI clara
+   * do app Compass. Declarado para uso nos relatórios PDF; inerte na UI.
+   */
+  --markv-deck-bg: #2a2733;
+  --markv-deck-bg-deep: #16151c;
+  --markv-deck-fg: #f3f4f3;
+  --markv-deck-muted: #a7a6b3;
+  --markv-deck-highlight: #4aa873;
+  --markv-deck-panel: rgba(31, 138, 91, 0.1);
+  --markv-deck-panel-border: rgba(122, 186, 150, 0.22);
+  --markv-deck-glow: radial-gradient(60% 80% at 100% 50%, rgba(31, 138, 91, 0.35) 0%, rgba(31, 138, 91, 0) 60%);
+  --markv-deck-base: linear-gradient(160deg, #2f2b3a 0%, #232029 55%, #16151c 100%);
+}

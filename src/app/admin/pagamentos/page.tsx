@@ -8,12 +8,17 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 const STATUS_BADGE: Record<string, string> = {
-  pendente: "bg-yellow-400/10 text-yellow-400 border-yellow-400/30",
-  confirmado: "bg-emerald-500/10 text-emerald-500 border-emerald-500/30",
-  recebido: "bg-emerald-500/10 text-emerald-500 border-emerald-500/30",
-  vencido: "bg-red-500/10 text-red-500 border-red-500/30",
+  pendente:
+    "bg-markv-warning-soft text-markv-warning-soft-fg border-markv-warning-soft-border",
+  confirmado:
+    "bg-markv-success-soft text-markv-success-soft-fg border-markv-success-soft-border",
+  recebido:
+    "bg-markv-success-soft text-markv-success-soft-fg border-markv-success-soft-border",
+  vencido:
+    "bg-markv-danger-soft text-markv-danger-soft-fg border-markv-danger-soft-border",
   cancelado: "bg-muted text-muted-foreground border-border",
-  estornado: "bg-red-500/10 text-red-500 border-red-500/30",
+  estornado:
+    "bg-markv-danger-soft text-markv-danger-soft-fg border-markv-danger-soft-border",
 };
 
 function formatDate(iso: string | null): string {
@@ -112,7 +117,7 @@ export default async function AdminPagamentosPage() {
                       {p.diagnostico_id && (
                         <a
                           href={`/diagnostico/${p.diagnostico_id}/resultado`}
-                          className="text-xs text-markv-light hover:underline"
+                          className="text-xs text-markv-primary-400 hover:underline"
                         >
                           Ver resultado
                         </a>
